@@ -8,7 +8,7 @@ Reviewed on 2026-10-31. This inventory records the versions available from PHP's
 | PHP preview | 8.6 prerelease | Separate experimental PHP 8.6 unit/smoke job. No stable runtime or complete language-support claim. |
 | Composer | 2.11.1 | Development image imports `composer:2`; current consumer jobs request Composer 2. |
 | Laravel / Illuminate | 13.39.0 | Original PHP 8.3 host cases remain; current PHP 8.5 consumers boot the full framework and construct the Illuminate command. |
-| Symfony | 8.1; Process/Console/Yaml 8.1.10, Filesystem 8.1.9 | Existing production `^8.0` ranges include 8.1. Current consumers require 8.1 explicitly. Development Yaml requires patched releases on each allowed branch; PHP 8.0 resolution selects 5.4.54. |
+| Symfony | 8.1; Process/Console/Yaml 8.1.10, Filesystem 8.1.9 | Existing production `^8.0` ranges include 8.1. Current consumers require 8.1 explicitly. The development lock selects YAML separately for PHP 8.0. |
 | PHPUnit | 13.4.5 | Current Laravel consumer executes a real offline upgrade through a PHPUnit 13 smoke test. Repository tests use the updated 9.6.38 release to retain PHP 8.0 compatibility. |
 | Pest / Laravel plugin | 5.3.4 / 5.0.1 | Current Laravel consumer executes a real offline upgrade through a Pest 5 smoke test. Laravel 13 guidance accepts Pest 4 and 5; Laravel 12 accepts Pest 3 and 4. |
 | PHP-Parser | 5.9.0 | Modern dependency branch now requires `^5.9`; source tests cover property hooks, pipes, and partial application. Legacy `^4.19` consumers report parse uncertainty for syntax they cannot read. |
@@ -25,7 +25,7 @@ The published PHPUnit 13.4.5 and Symfony 8.1 component manifests require PHP 8.4
 
 The Pest alternatives are grounded in reviewed [plugin 4.1.0](https://github.com/pestphp/pest-plugin-laravel/blob/3057a36669ff11416cc0dc2b521b3aec58c488d0/composer.json) and [plugin 5.0.1](https://github.com/pestphp/pest-plugin-laravel/blob/d1564646e3198f1b607e64a36501d6edff7d104e/composer.json) manifests. Compatible older branches remain valid; the current-version consumer cases exercise newer choices independently.
 
-The development lock previously selected Symfony YAML 5.4.53, affected by [CVE-2026-109413](https://symfony.com/cve-2026-109413). It now selects 5.4.54, and the development constraints exclude affected versions on every allowed branch. `composer audit --locked` reported no advisories after the update. YAML is a development dependency, not a dependency of the distributed analyzer packages.
+The PHP 8.0 development lock now selects Symfony YAML 5.4.57. The allowed branches start at 5.4.56, 6.4.50, 7.4.23 and 8.1.11, the first releases that fix [CVE-2026-123792](https://github.com/symfony/symfony/security/advisories/GHSA-hwfg-qwvh-2wfx). Those versions also include the earlier fix for [CVE-2026-109413](https://symfony.com/cve-2026-109413). On PHP 8.0.30, `composer audit --locked` reported no advisories. The distributed analyzer packages do not require Symfony YAML.
 
 An analyzer running on older PHP can model an exact newer target with `--target-php=8.5.12`. Known PHP 8.6 syntax can be scanned with PHP-Parser 5.9 without executing target source, but that does not establish exhaustive PHP 8.6 feature coverage. Existing historical fixtures, signed release contracts, report schema `0.8`, and release tags remain unchanged.
 
