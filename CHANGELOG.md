@@ -25,7 +25,7 @@ This project follows [Semantic Versioning](https://semver.org/). Report schema v
 
 ### Fixed
 
-- Exclude Symfony YAML releases affected by CVE-2026-109413 from development dependency ranges and update the PHP 8.0-compatible lock to patched 5.4.54.
+- Require Symfony YAML versions that fix CVE-2026-109413 and CVE-2026-123792 in development and lock 5.4.57 for PHP 8.0.
 - Allow Composer 2.11 candidate-lock metadata in the offline demo without requiring fingerprints from an older toolchain. Validate fingerprint components, selected attempts and state continuity, retain exact same-toolchain comparisons, and regenerate the paired demo reports from current behavior.
 - Distinguish proven incompatible Composer edges from compatible requirements or locked-package notices in a failed dependency chain. Preserve advisory-policy rejections and unresolved causes instead of attributing them to an unsupported package constraint.
 - Keep material source-retention and discovery caps visible in the compact summary alongside missing-root and parse warnings, with recorded units and evidence references.
